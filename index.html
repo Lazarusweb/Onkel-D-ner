@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>By Onkel Döner – Türkischer Imbiss Bad Tölz</title>
+  <meta name="description" content="By Onkel Döner – Ihr türkischer Imbiss am Isarkai Bus Bahnhof in Bad Tölz. Täglich frisch, halal, handgemacht. Mo–So 10–21 Uhr.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --charcoal:   #1a1a1a;
+      --charcoal2:  #111111;
+      --red:        #c0392b;
+      --red-dark:   #922b21;
+      --gold:       #f39c12;
+      --gold-light: #f8c471;
+      --cream:      #fdf6ec;
+      --text-dim:   rgba(253,246,236,0.55);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--charcoal); color: var(--cream); overflow-x: hidden; }
+
+    /* ── NAV ────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.3rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all .4s ease;
+    }
+    nav.scrolled {
+      background: rgba(18,18,18,.96); backdrop-filter: blur(20px);
+      padding: .8rem 3rem; border-bottom: 1px solid rgba(243,156,18,.18);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--cream); text-decoration: none; letter-spacing: -.02em; line-height: 1.1; }
+    .logo span { color: var(--gold); }
+    .logo small { display: block; font-size: .6rem; font-family: 'Inter', sans-serif; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: rgba(253,246,236,.45); margin-top: 1px; }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+    .nav-links a { color: rgba(253,246,236,.62); text-decoration: none; font-size: .78rem; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; transition: color .3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--red) !important; color: #fff !important; padding: .5rem 1.25rem; border-radius: 2px; }
+    .nav-cta:hover { background: var(--red-dark) !important; color: #fff !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--cream); transition: all .3s; }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero { position: relative; height: 100vh; min-height: 660px; overflow: hidden; display: flex; align-items: center; }
+    .hero-bg {
+      position: absolute; inset: -25% 0;
+      background:
+        radial-gradient(ellipse 65% 55% at 75% 50%, rgba(192,57,43,.17) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 40% at 82% 48%, rgba(243,156,18,.1) 0%, transparent 60%),
+        var(--charcoal);
+      will-change: transform;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: .055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23f39c12' stroke-width='.9'%3E%3Cpolygon points='44,6 82,28 82,60 44,82 6,60 6,28'/%3E%3Cpolygon points='44,18 70,33 70,55 44,70 18,55 18,33'/%3E%3Cline x1='44' y1='6' x2='44' y2='18'/%3E%3Cline x1='82' y1='28' x2='70' y2='33'/%3E%3Cline x1='82' y1='60' x2='70' y2='55'/%3E%3Cline x1='44' y1='82' x2='44' y2='70'/%3E%3Cline x1='6' y1='60' x2='18' y2='55'/%3E%3Cline x1='6' y1='28' x2='18' y2='33'/%3E%3C/g%3E%3C/svg%3E");
+      will-change: transform;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1360px; margin: 0 auto; padding: 0 3.5rem; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: rgba(243,156,18,.1); border: 1px solid rgba(243,156,18,.28);
+      color: var(--gold); padding: .38rem .95rem; border-radius: 30px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem); font-weight: 900;
+      line-height: 1.05; letter-spacing: -.025em; color: var(--cream); margin-bottom: 1.4rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-title .red { color: var(--red); }
+    .hero-sub { font-size: .98rem; color: var(--text-dim); line-height: 1.78; max-width: 400px; margin-bottom: 2.4rem; font-weight: 300; }
+
+    .ctas { display: flex; gap: .9rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: .95rem 2rem; border-radius: 3px;
+      font-size: .82rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; text-decoration: none; cursor: pointer; border: none; transition: all .3s ease;
+    }
+    .btn-red   { background: var(--red); color: #fff; }
+    .btn-red:hover   { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(192,57,43,.4); }
+    .btn-ghost { background: transparent; color: var(--cream); border: 1px solid rgba(253,246,236,.28); }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .btn-white { background: #fff; color: var(--red); }
+    .btn-white:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.25); }
+    .btn-wghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.38); }
+    .btn-wghost:hover { border-color: #fff; background: rgba(255,255,255,.1); transform: translateY(-2px); }
+
+    .hero-stats { display: flex; gap: 2.4rem; margin-top: 2.8rem; padding-top: 2rem; border-top: 1px solid rgba(253,246,236,.09); }
+    .stat-n { font-family: 'Playfair Display', serif; font-size: 1.85rem; font-weight: 900; color: var(--gold); line-height: 1; }
+    .stat-l { font-size: .7rem; color: rgba(253,246,236,.38); letter-spacing: .09em; text-transform: uppercase; margin-top: .25rem; }
+
+    .hero-visual { display: flex; justify-content: center; align-items: center; position: relative; }
+    .ring-deco {
+      position: absolute; width: 500px; height: 500px;
+      border: 1px solid rgba(243,156,18,.13); border-radius: 50%;
+      animation: spin-slow 35s linear infinite;
+    }
+    .ring-deco::after { content: ''; position: absolute; inset: 28px; border: 1px solid rgba(243,156,18,.07); border-radius: 50%; }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .doner-svg {
+      width: 100%; max-width: 390px; position: relative; z-index: 1;
+      filter: drop-shadow(0 28px 52px rgba(192,57,43,.28)) drop-shadow(0 8px 18px rgba(0,0,0,.5));
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+    .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .45rem; z-index: 2; }
+    .scroll-hint span { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(253,246,236,.3); }
+    .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, rgba(243,156,18,.65), transparent); animation: pulse-line 2.2s ease-in-out infinite; }
+    @keyframes pulse-line { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+
+    /* ── ÜBER UNS ────────────────────────────── */
+    .about { background: var(--cream); color: var(--charcoal); padding: 8rem 3.5rem; position: relative; overflow: hidden; }
+    .about::before {
+      content: 'ONKEL'; position: absolute; font-family: 'Playfair Display', serif;
+      font-size: 18vw; font-weight: 900; color: rgba(26,26,26,.04);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      white-space: nowrap; pointer-events: none; letter-spacing: -.05em;
+    }
+    .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; position: relative; z-index: 1; }
+
+    .tag-line { display: inline-flex; align-items: center; gap: .75rem; font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 1.1rem; }
+    .tag-line::before { content: ''; width: 26px; height: 1px; background: currentColor; }
+
+    .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 1.4rem; }
+    .sec-title em { font-style: italic; }
+
+    .about-body { font-size: .96rem; line-height: 1.82; color: #4a3a2e; font-weight: 300; }
+    .about-body p + p { margin-top: 1rem; }
+
+    .ing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    .ing-card { background: var(--charcoal); color: var(--cream); padding: 1.6rem; border-radius: 4px; position: relative; overflow: hidden; transition: transform .35s, box-shadow .35s; }
+    .ing-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+    .ing-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+    .ing-card:nth-child(1)::after { background: var(--red); }
+    .ing-card:nth-child(2)::after { background: var(--gold); }
+    .ing-card:nth-child(3)::after { background: #27ae60; }
+    .ing-card:nth-child(4)::after { background: #7d6b9f; }
+    .ing-icon { font-size: 1.9rem; margin-bottom: .4rem; }
+    .ing-name { font-family: 'Playfair Display', serif; font-size: .96rem; font-weight: 700; margin-bottom: .22rem; }
+    .ing-desc { font-size: .78rem; color: rgba(253,246,236,.44); line-height: 1.55; }
+
+    /* ── SPEISEKARTE ─────────────────────────── */
+    .speisekarte { background: var(--charcoal2); padding: 8rem 3.5rem; position: relative; overflow: hidden; }
+    .speisekarte::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(243,156,18,.35), transparent); }
+    .speisekarte::after  { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(243,156,18,.15), transparent); }
+
+    .sec-header { text-align: center; margin-bottom: 3rem; }
+    .sec-header .tag-line { justify-content: center; color: var(--gold); }
+    .sec-header .tag-line::before { background: var(--gold); }
+    .sec-header .tag-line::after { content: ''; width: 26px; height: 1px; background: var(--gold); }
+    .sec-header .sec-title { color: var(--cream); }
+    .sec-header .sec-title em { color: var(--gold); }
+
+    /* Tabs */
+    .spk-tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
+      max-width: 1200px; margin: 0 auto 3.5rem; padding: 0 1rem;
+    }
+    .spk-tab {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(253,246,236,.1);
+      color: rgba(253,246,236,.55); padding: .55rem 1.3rem; border-radius: 30px;
+      font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; transition: all .3s ease;
+    }
+    .spk-tab:hover { border-color: rgba(243,156,18,.4); color: var(--gold); }
+    .spk-tab.active { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+
+    /* Category blocks */
+    .spk-cat { max-width: 1200px; margin: 0 auto 3rem; }
+    .spk-cat:last-child { margin-bottom: 0; }
+    .spk-cat-title {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700;
+      color: var(--cream); margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: .9rem;
+    }
+    .spk-cat-title::after { content: ''; flex: 1; height: 1px; background: rgba(253,246,236,.1); }
+    .spk-cat-title span { color: var(--gold); margin-right: .3rem; }
+
+    /* Food item grid */
+    .spk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; }
+    .spk-item {
+      background: #1d1d1d; border: 1px solid rgba(253,246,236,.06);
+      border-radius: 4px; padding: 1.1rem 1.3rem;
+      display: flex; align-items: flex-start; gap: .9rem;
+      transition: all .3s ease;
+    }
+    .spk-item:hover { border-color: rgba(243,156,18,.22); transform: translateY(-2px); }
+    .spk-item-icon { font-size: 1.7rem; flex-shrink: 0; margin-top: .05rem; }
+    .spk-item-body { flex: 1; }
+    .spk-item-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--cream); line-height: 1.2; margin-bottom: .28rem; }
+    .spk-item-desc { font-size: .78rem; color: rgba(253,246,236,.4); line-height: 1.5; }
+    .spk-item-allerg { font-size: .7rem; color: rgba(243,156,18,.65); margin-top: .25rem; letter-spacing: .02em; }
+
+    /* Drinks grid */
+    .drinks-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+    .drink-item {
+      background: #1d1d1d; border: 1px solid rgba(253,246,236,.06);
+      border-radius: 4px; padding: .9rem 1.1rem;
+      display: flex; align-items: center; gap: .65rem;
+      transition: all .3s ease;
+    }
+    .drink-item:hover { border-color: rgba(243,156,18,.22); }
+    .drink-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .drink-name { font-size: .85rem; color: rgba(253,246,236,.75); font-weight: 500; }
+
+    /* Allergen legend */
+    .allergen-box {
+      max-width: 1200px; margin: 3rem auto 0;
+      background: rgba(255,255,255,.03); border: 1px solid rgba(253,246,236,.08);
+      border-radius: 4px; padding: 1.4rem 1.8rem;
+    }
+    .allergen-title { font-size: .72rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: rgba(253,246,236,.38); margin-bottom: .8rem; }
+    .allergen-list { display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
+    .allergen-item { font-size: .73rem; color: rgba(253,246,236,.32); }
+    .allergen-item strong { color: rgba(243,156,18,.65); }
+
+    /* ── WARUM WIR ───────────────────────────── */
+    .why { background: var(--cream); color: var(--charcoal); padding: 8rem 3.5rem; }
+    .why .sec-header .tag-line { color: var(--red); }
+    .why .sec-header .tag-line::before,
+    .why .sec-header .tag-line::after { background: var(--red); }
+    .why .sec-header .sec-title { color: var(--charcoal); }
+    .why .sec-header .sec-title em { color: var(--red); }
+
+    .feats { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; max-width: 1100px; margin: 3rem auto 0; }
+    .feat { text-align: center; padding: 2.5rem 1.5rem; position: relative; transition: transform .3s; }
+    .feat:hover { transform: translateY(-4px); }
+    .feat::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 36px; height: 3px; background: var(--red); transition: width .4s; }
+    .feat:hover::before { width: 70px; }
+    .feat-icon { font-size: 2.8rem; margin-bottom: 1rem; display: block; }
+    .feat-title { font-family: 'Playfair Display', serif; font-size: 1.06rem; font-weight: 700; margin-bottom: .5rem; }
+    .feat-desc { font-size: .82rem; color: #6b5444; line-height: 1.72; }
+
+    /* ── BEWERTUNGEN ─────────────────────────── */
+    .testis { background: var(--charcoal); padding: 8rem 3.5rem; position: relative; }
+    .testis::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(192,57,43,.45), transparent); }
+
+    .testi-grid { max-width: 1100px; margin: 3.5rem auto 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 1.8rem; }
+    .testi-card {
+      background: #1e1e1e; border: 1px solid rgba(253,246,236,.05);
+      border-radius: 4px; padding: 2rem; position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .testi-card:hover { border-color: rgba(243,156,18,.2); transform: translateY(-4px); }
+    .testi-card::after {
+      content: '"'; position: absolute; top: .8rem; right: 1.2rem;
+      font-family: 'Playfair Display', serif; font-size: 5.5rem; font-weight: 900;
+      color: rgba(243,156,18,.08); line-height: 1; pointer-events: none;
+    }
+    .stars { color: var(--gold); font-size: .88rem; letter-spacing: .08em; margin-bottom: .9rem; }
+    .testi-text { font-size: .91rem; line-height: 1.75; color: rgba(253,246,236,.65); font-style: italic; margin-bottom: 1.5rem; }
+    .testi-author { display: flex; align-items: center; gap: .75rem; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--gold)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .82rem; color: #fff; flex-shrink: 0; }
+    .author-name { font-weight: 600; font-size: .88rem; color: var(--cream); }
+    .author-loc  { font-size: .72rem; color: rgba(253,246,236,.35); }
+
+    /* ── KONTAKT CTA ─────────────────────────── */
+    .cta-sec {
+      padding: 7rem 3.5rem; text-align: center; position: relative; overflow: hidden;
+      background: linear-gradient(140deg, #7a1e14 0%, var(--red) 38%, #c0392b 62%, #5c1208 100%);
+    }
+    .cta-sec::before {
+      content: ''; position: absolute; inset: 0; opacity: .55;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='.9'%3E%3Cpolygon points='44,6 82,28 82,60 44,82 6,60 6,28'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+    .cta-kicker { font-size: .7rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: .9rem; }
+    .cta-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 4.8vw, 4rem); font-weight: 900; color: #fff; line-height: 1.08; letter-spacing: -.025em; margin-bottom: 1.2rem; }
+    .cta-title em { font-style: italic; color: var(--gold-light); }
+    .cta-sub { font-size: .96rem; color: rgba(255,255,255,.68); line-height: 1.75; margin-bottom: 2.2rem; }
+    .cta-phone { display: block; font-family: 'Playfair Display', serif; font-size: 1.85rem; font-weight: 700; color: var(--gold-light); text-decoration: none; margin-bottom: 2rem; letter-spacing: .04em; transition: color .3s; }
+    .cta-phone:hover { color: #fff; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer { background: #0d0d0d; padding: 5rem 3.5rem 2.5rem; border-top: 1px solid rgba(253,246,236,.05); }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3.5rem;
+      padding-bottom: 3rem; border-bottom: 1px solid rgba(253,246,236,.07); margin-bottom: 2rem;
+    }
+    .footer-logo { display: block; margin-bottom: .9rem; }
+    .footer-about { font-size: .83rem; color: rgba(253,246,236,.38); line-height: 1.75; max-width: 250px; }
+    .socials { display: flex; gap: .7rem; margin-top: 1.4rem; }
+    .soc { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(253,246,236,.13); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; color: rgba(253,246,236,.38); text-decoration: none; transition: all .3s; }
+    .soc:hover { border-color: var(--gold); color: var(--gold); background: rgba(243,156,18,.1); }
+    .fc-title { font-family: 'Playfair Display', serif; font-size: .78rem; font-weight: 700; color: var(--cream); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.1rem; }
+    .fc-links { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    .fc-links a { font-size: .82rem; color: rgba(253,246,236,.38); text-decoration: none; transition: color .3s; }
+    .fc-links a:hover { color: var(--gold); }
+    .hours-list { list-style: none; display: flex; flex-direction: column; gap: .42rem; }
+    .hours-list li { font-size: .8rem; display: flex; justify-content: space-between; gap: .8rem; }
+    .h-day { color: rgba(253,246,236,.36); }
+    .h-time { color: var(--gold); font-weight: 500; }
+    .contact-info p { font-size: .82rem; line-height: 2.1; color: rgba(253,246,236,.38); }
+    .contact-info a { color: rgba(253,246,236,.38); text-decoration: none; transition: color .3s; }
+    .contact-info a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: .75rem; color: rgba(253,246,236,.22); }
+    .footer-bottom a { color: rgba(253,246,236,.22); text-decoration: none; margin-left: 1.4rem; transition: color .3s; }
+    .footer-bottom a:hover { color: var(--cream); }
+
+    /* ── FADE IN ─────────────────────────────── */
+    .fade { opacity: 0; transform: translateY(26px); transition: opacity .75s ease, transform .75s ease; }
+    .fade.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; } .d4 { transition-delay: .4s; }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 1100px) {
+      .feats { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .drinks-grid { grid-template-columns: repeat(3,1fr); }
+      .spk-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.scrolled { padding: .75rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; padding: 0 1.5rem; text-align: center; }
+      .ctas { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .about, .speisekarte, .why, .testis, .cta-sec, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .feats { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
+      .drinks-grid { grid-template-columns: repeat(2,1fr); }
+      .spk-tabs { gap: .4rem; }
+      .spk-tab { font-size: .72rem; padding: .48rem 1rem; }
+    }
+    @media (max-width: 480px) {
+      .feats { grid-template-columns: 1fr; }
+      .drinks-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav id="nav">
+  <a href="#" class="logo">
+    By Onkel <span>Döner</span>
+    <small>Türkischer Imbiss · Bad Tölz</small>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Über Uns</a></li>
+    <li><a href="#speisekarte">Speisekarte</a></li>
+    <li><a href="#why">Warum Wir</a></li>
+    <li><a href="#bewertungen">Bewertungen</a></li>
+    <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+  <div class="hamburger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══════════════════ HERO ══════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"  id="hBg"></div>
+  <div class="hero-pattern" id="hPat"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🌟 Ihr Imbiss in Bad Tölz</div>
+      <h1 class="hero-title">
+        Der Döner,<br>über den ganz<br><em>Bad Tölz</em><br><span class="red">spricht.</span>
+      </h1>
+      <p class="hero-sub">
+        Handgemacht, täglich frisch und mit echter Leidenschaft zubereitet. Direkt am Isarkai Bus Bahnhof – einfach vorbeikommen.
+      </p>
+      <div class="ctas">
+        <a href="#kontakt" class="btn btn-red">Jetzt Anrufen</a>
+        <a href="#speisekarte" class="btn btn-ghost">Zur Speisekarte</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-n">7 Tage</div><div class="stat-l">Täglich geöffnet</div></div>
+        <div><div class="stat-n">100%</div><div class="stat-l">Halal-Fleisch</div></div>
+        <div><div class="stat-n">Frisch</div><div class="stat-l">Jeden Tag</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="ring-deco"></div>
+      <svg class="doner-svg" viewBox="0 0 380 500" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="190" cy="468" rx="105" ry="16" fill="#000" opacity=".35"/>
+        <path d="M105 385 Q120 468 190 472 Q260 468 275 385Z" fill="#f5e4b8"/>
+        <path d="M109 390 Q124 462 190 466 Q256 462 271 390Z" fill="#e8cc8c" opacity=".6"/>
+        <line x1="140" y1="395" x2="148" y2="462" stroke="#c9a84c" stroke-width=".8" opacity=".45"/>
+        <line x1="190" y1="392" x2="190" y2="465" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+        <line x1="240" y1="395" x2="232" y2="462" stroke="#c9a84c" stroke-width=".8" opacity=".45"/>
+        <path d="M78 188 Q62 232 66 308 Q70 368 108 388 Q127 346 122 282 Q117 206 128 175Z" fill="#d4a043"/>
+        <path d="M80 192 Q65 235 69 310 Q73 366 110 385 Q126 344 121 284 Q116 208 126 178Z" fill="#b8852e" opacity=".45"/>
+        <path d="M302 188 Q318 232 314 308 Q310 368 272 388 Q253 346 258 282 Q263 206 252 175Z" fill="#d4a043"/>
+        <path d="M300 192 Q315 235 311 310 Q307 366 270 385 Q254 344 259 284 Q264 208 250 178Z" fill="#b8852e" opacity=".45"/>
+        <ellipse cx="190" cy="182" rx="124" ry="34" fill="#c8962a"/>
+        <ellipse cx="190" cy="178" rx="119" ry="28" fill="#dea83c"/>
+        <ellipse cx="190" cy="174" rx="112" ry="22" fill="#f0bc50"/>
+        <ellipse cx="190" cy="171" rx="104" ry="15" fill="#f8cc64"/>
+        <ellipse cx="175" cy="168" rx="62" ry="7" fill="#fff" opacity=".07"/>
+        <ellipse cx="158" cy="170" rx="3.5" ry="2" fill="#9a6b1a" opacity=".75" transform="rotate(-15,158,170)"/>
+        <ellipse cx="175" cy="164" rx="3" ry="1.8" fill="#9a6b1a" opacity=".7" transform="rotate(10,175,164)"/>
+        <ellipse cx="196" cy="167" rx="3.5" ry="2" fill="#9a6b1a" opacity=".75"/>
+        <ellipse cx="214" cy="163" rx="3" ry="1.8" fill="#9a6b1a" opacity=".7" transform="rotate(-8,214,163)"/>
+        <ellipse cx="230" cy="170" rx="3" ry="1.8" fill="#9a6b1a" opacity=".65" transform="rotate(12,230,170)"/>
+        <path d="M96 200 Q190 184 284 200 Q279 224 268 232 Q190 216 112 232 Q101 224 96 200Z" fill="#5a1f08"/>
+        <path d="M96 200 Q118 196 145 201 Q136 212 116 213 Q102 210 96 200Z" fill="#2a0a02" opacity=".6"/>
+        <path d="M100 226 Q190 210 280 226 Q275 250 264 258 Q190 242 116 258 Q105 250 100 226Z" fill="#842208"/>
+        <path d="M128 238 Q145 235 162 238" stroke="#e8a060" stroke-width="2" fill="none" opacity=".5"/>
+        <path d="M103 253 Q190 236 277 253 Q272 277 261 285 Q190 268 119 285 Q108 277 103 253Z" fill="#6e2a12"/>
+        <ellipse cx="148" cy="265" rx="9" ry="3.5" fill="#d4580c" opacity=".65"/>
+        <ellipse cx="235" cy="270" rx="7" ry="3" fill="#d4580c" opacity=".6"/>
+        <path d="M106 280 Q190 262 274 280 Q269 302 258 310 Q190 292 122 310 Q111 302 106 280Z" fill="#7d3015"/>
+        <ellipse cx="144" cy="316" rx="23" ry="8.5" fill="#a72020"/>
+        <ellipse cx="144" cy="313" rx="21" ry="6.5" fill="#e53d2a"/>
+        <ellipse cx="144" cy="311" rx="16" ry="4.5" fill="#f05040" opacity=".6"/>
+        <line x1="144" y1="307" x2="144" y2="319" stroke="#b82020" stroke-width="1" opacity=".55"/>
+        <ellipse cx="238" cy="320" rx="21" ry="8" fill="#a72020"/>
+        <ellipse cx="238" cy="317" rx="19" ry="6" fill="#e53d2a"/>
+        <path d="M107 326 Q132 312 166 319 Q180 325 164 336 Q138 345 107 336Z" fill="#229950" opacity=".92"/>
+        <path d="M213 322 Q246 308 275 320 Q283 330 270 338 Q244 348 213 336Z" fill="#27b05a" opacity=".88"/>
+        <ellipse cx="190" cy="330" rx="16" ry="5.5" fill="none" stroke="#f0ccaa" stroke-width="2.8" opacity=".88"/>
+        <ellipse cx="164" cy="342" rx="11" ry="3.8" fill="none" stroke="#f0ccaa" stroke-width="2.2" opacity=".65"/>
+        <ellipse cx="192" cy="352" rx="15" ry="5.5" fill="#88d09a"/>
+        <ellipse cx="192" cy="349" rx="13" ry="3.8" fill="#a8e0b4"/>
+        <path d="M152 296 Q148 316 153 334 Q154 346 150 358" stroke="#fcfcfc" stroke-width="3.2" fill="none" opacity=".88" stroke-linecap="round"/>
+        <path d="M213 294 Q218 312 213 330 Q211 344 216 356" stroke="#fcfcfc" stroke-width="2.8" fill="none" opacity=".82" stroke-linecap="round"/>
+        <path d="M168 293 Q165 310 169 328" stroke="#d42020" stroke-width="2.2" fill="none" opacity=".65" stroke-linecap="round"/>
+        <path d="M158 155 Q152 136 158 118 Q163 100 157 84" stroke="rgba(255,255,255,.18)" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <animate attributeName="opacity" values="0;.35;0" dur="3s" repeatCount="indefinite"/>
+        </path>
+        <path d="M190 150 Q184 129 190 110 Q196 92 190 76" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none" stroke-linecap="round">
+          <animate attributeName="opacity" values="0;.28;0" dur="3.8s" repeatCount="indefinite" begin=".6s"/>
+        </path>
+        <path d="M222 152 Q228 132 222 114 Q216 97 222 82" stroke="rgba(255,255,255,.12)" stroke-width="1.8" fill="none" stroke-linecap="round">
+          <animate attributeName="opacity" values="0;.22;0" dur="4.4s" repeatCount="indefinite" begin="1.2s"/>
+        </path>
+      </svg>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scrollen</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ÜBER UNS ══════════════ -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="fade">
+      <div class="tag-line">Unsere Geschichte</div>
+      <h2 class="sec-title" style="color:var(--charcoal)">Herzlich. Frisch.<br><em style="color:var(--red)">Wie beim Onkel.</em></h2>
+      <div class="about-body">
+        <p>Bei By Onkel Döner dreht sich alles um echten Geschmack – so wie man ihn aus der Türkei kennt. Täglich frisch zubereitetes Fleisch, knuspriges Brot und hausgemachte Saucen nach überlieferten Rezepten machen jeden Besuch zu einem Genuss.</p>
+        <p>Wir sind direkt am Isarkai Bus Bahnhof in Bad Tölz für Sie da – sieben Tage die Woche, von 10 bis 21 Uhr. Herzlich, schnell und mit dem besten Döner der Region.</p>
+      </div>
+    </div>
+    <div class="ing-grid fade d2">
+      <div class="ing-card">
+        <div class="ing-icon">🥩</div>
+        <div class="ing-name">Halal-Fleisch</div>
+        <div class="ing-desc">100% zertifiziert halal – täglich frisch mariniert.</div>
+      </div>
+      <div class="ing-card">
+        <div class="ing-icon">🫓</div>
+        <div class="ing-name">Frisches Brot</div>
+        <div class="ing-desc">Täglich frisch gebackenes türkisches Fladenbrot.</div>
+      </div>
+      <div class="ing-card">
+        <div class="ing-icon">🥬</div>
+        <div class="ing-name">Frische Zutaten</div>
+        <div class="ing-desc">Knackiges Gemüse – täglich frisch angeliefert.</div>
+      </div>
+      <div class="ing-card">
+        <div class="ing-icon">🫙</div>
+        <div class="ing-name">Hausgemachte Saucen</div>
+        <div class="ing-desc">Eigene Rezepte – unverwechselbar und einzigartig.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SPEISEKARTE ═══════════ -->
+<section class="speisekarte" id="speisekarte">
+  <div class="sec-header fade">
+    <div class="tag-line">Was wir anbieten</div>
+    <h2 class="sec-title">Unsere <em>Speisekarte</em></h2>
+  </div>
+
+  <!-- TABS -->
+  <div class="spk-tabs" id="spkTabs">
+    <button class="spk-tab active" data-cat="all">Alle</button>
+    <button class="spk-tab" data-cat="doener">Döner & Dürüm</button>
+    <button class="spk-tab" data-cat="boxen">Boxen & Teller</button>
+    <button class="spk-tab" data-cat="falafel">Falafel & Lahmacun</button>
+    <button class="spk-tab" data-cat="beilagen">Beilagen & Süßes</button>
+    <button class="spk-tab" data-cat="getraenke">Getränke</button>
+  </div>
+
+  <!-- ── DÖNER & DÜRÜM ── -->
+  <div class="spk-cat fade" id="cat-doener" data-cat="doener">
+    <div class="spk-cat-title"><span>🌯</span> Döner & Dürüm</div>
+    <div class="spk-grid">
+      <div class="spk-item">
+        <span class="spk-item-icon">🌯</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Döner</div>
+          <div class="spk-item-desc">Im Fladenbrot mit frischem Salat und Sauce</div>
+          <div class="spk-item-allerg">Allergene: (2) a-d, f-h</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🥙</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Döner Vegetarisch</div>
+          <div class="spk-item-desc">Im Fladenbrot mit Gemüse, Salat und Sauce – ohne Fleisch</div>
+          <div class="spk-item-allerg">Allergene: A-c, g, h</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🌯</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Döner Dürüm</div>
+          <div class="spk-item-desc">Im Wrap mit frischem Salat und Sauce – knusprig gerollt</div>
+          <div class="spk-item-allerg">Allergene: (2) a-d, f-h</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🥗</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Dürüm Vegetarisch</div>
+          <div class="spk-item-desc">Vegetarischer Wrap mit Gemüse, Salat und Sauce</div>
+          <div class="spk-item-allerg">Allergene: A-c, g, h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BOXEN & TELLER ── -->
+  <div class="spk-cat fade d1" id="cat-boxen" data-cat="boxen">
+    <div class="spk-cat-title"><span>🍽️</span> Boxen & Teller</div>
+    <div class="spk-grid">
+      <div class="spk-item">
+        <span class="spk-item-icon">📦</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Döner Box – Mit Pommes oder Salat</div>
+          <div class="spk-item-desc">Döner-Fleisch in der Box, wahlweise mit Pommes oder frischem Salat</div>
+          <div class="spk-item-allerg">Allergene: (2,3) a-g</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">📦</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Döner Box – Mit Pommes und Salat</div>
+          <div class="spk-item-desc">Döner-Fleisch in der Box mit Pommes und frischem Salat</div>
+          <div class="spk-item-allerg">Allergene: (2,3) a-g</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🍽️</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Döner Teller Klein – Mit Pommes und Salat</div>
+          <div class="spk-item-desc">Kleiner Döner-Teller mit knusprigen Pommes und Salat</div>
+          <div class="spk-item-allerg">Allergene: (2,3) a-g</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🍽️</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Döner Teller Groß – Mit Pommes und Salat</div>
+          <div class="spk-item-desc">Großer Döner-Teller mit Pommes und Salat – für den großen Hunger</div>
+          <div class="spk-item-allerg">Allergene: (2,3) a-g</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FALAFEL & LAHMACUN ── -->
+  <div class="spk-cat fade d2" id="cat-falafel" data-cat="falafel">
+    <div class="spk-cat-title"><span>🧆</span> Falafel & Lahmacun</div>
+    <div class="spk-grid">
+      <div class="spk-item">
+        <span class="spk-item-icon">🧆</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Falafel</div>
+          <div class="spk-item-desc">Im Brot mit Salat und Sauce – vegetarisch &amp; vegan</div>
+          <div class="spk-item-allerg">Allergene: a-c, g, h</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🌯</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Falafel Dürüm</div>
+          <div class="spk-item-desc">Knusprige Falafel im gerollten Wrap mit Salat und Sauce</div>
+          <div class="spk-item-allerg">Allergene: A-c, g, h</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🫓</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Lahmacun</div>
+          <div class="spk-item-desc">Türkische Flammkuchenpizza mit Salat und Sauce</div>
+          <div class="spk-item-allerg">Allergene: a-d, g, h</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🫓</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Lahmacun mit Salat, Sauce &amp; Dönerfleisch</div>
+          <div class="spk-item-desc">Lahmacun mit Beilagen und extra Döner-Fleisch – die volle Portion</div>
+          <div class="spk-item-allerg">Allergene: A-d, f, h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BEILAGEN & SÜSSES ── -->
+  <div class="spk-cat fade d3" id="cat-beilagen" data-cat="beilagen">
+    <div class="spk-cat-title"><span>🍟</span> Beilagen &amp; Süßes</div>
+    <div class="spk-grid">
+      <div class="spk-item">
+        <span class="spk-item-icon">🍟</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Portion Pommes</div>
+          <div class="spk-item-desc">Knusprige Pommes Frites als Beilage oder Snack</div>
+          <div class="spk-item-allerg">Allergene: (3) a-d, f, g</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🥐</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Zigarren Börek</div>
+          <div class="spk-item-desc">Knuspriges türkisches Gebäck – pro Stück</div>
+          <div class="spk-item-allerg">&nbsp;</div>
+        </div>
+      </div>
+      <div class="spk-item">
+        <span class="spk-item-icon">🍯</span>
+        <div class="spk-item-body">
+          <div class="spk-item-name">Baklava</div>
+          <div class="spk-item-desc">Süßes türkisches Blätterteiggebäck mit Nüssen und Honig</div>
+          <div class="spk-item-allerg">Allergene: A, i</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GETRÄNKE ── -->
+  <div class="spk-cat fade d4" id="cat-getraenke" data-cat="getraenke">
+    <div class="spk-cat-title"><span>🥤</span> Getränke</div>
+    <div class="drinks-grid">
+      <div class="drink-item"><span class="drink-icon">🥤</span><span class="drink-name">Coca-Cola</span></div>
+      <div class="drink-item"><span class="drink-icon">🥤</span><span class="drink-name">Coca-Cola Zero / Light</span></div>
+      <div class="drink-item"><span class="drink-icon">🧃</span><span class="drink-name">Fanta Orange</span></div>
+      <div class="drink-item"><span class="drink-icon">🧃</span><span class="drink-name">Fanta Shokata</span></div>
+      <div class="drink-item"><span class="drink-icon">🧃</span><span class="drink-name">Fanta Exotic</span></div>
+      <div class="drink-item"><span class="drink-icon">🥤</span><span class="drink-name">Mezzo Mix</span></div>
+      <div class="drink-item"><span class="drink-icon">🍎</span><span class="drink-name">Apfelschorle</span></div>
+      <div class="drink-item"><span class="drink-icon">💧</span><span class="drink-name">Vio Wasser Still</span></div>
+      <div class="drink-item"><span class="drink-icon">💧</span><span class="drink-name">Vio Wasser Medium</span></div>
+      <div class="drink-item"><span class="drink-icon">⚡</span><span class="drink-name">Red Bull</span></div>
+      <div class="drink-item"><span class="drink-icon">🥂</span><span class="drink-name">Uludag</span></div>
+      <div class="drink-item"><span class="drink-icon">🥛</span><span class="drink-name">Ayran</span></div>
+    </div>
+  </div>
+
+  <!-- Allergen-Legende -->
+  <div class="allergen-box fade">
+    <div class="allergen-title">Allergenkennzeichnung</div>
+    <div class="allergen-list">
+      <span class="allergen-item"><strong>a</strong> Gluten</span>
+      <span class="allergen-item"><strong>b</strong> Krebstiere</span>
+      <span class="allergen-item"><strong>c</strong> Eier</span>
+      <span class="allergen-item"><strong>d</strong> Fisch</span>
+      <span class="allergen-item"><strong>e</strong> Erdnüsse</span>
+      <span class="allergen-item"><strong>f</strong> Soja</span>
+      <span class="allergen-item"><strong>g</strong> Milch / Laktose</span>
+      <span class="allergen-item"><strong>h</strong> Schalenfrüchte</span>
+      <span class="allergen-item"><strong>i</strong> Sellerie</span>
+      <span class="allergen-item"><strong>(2)</strong> Konservierungsstoffe</span>
+      <span class="allergen-item"><strong>(3)</strong> Antioxidationsmittel</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ WARUM WIR ══════════════ -->
+<section class="why" id="why">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="sec-header fade">
+      <div class="tag-line">Warum By Onkel Döner</div>
+      <h2 class="sec-title">Unser <em>Versprechen</em></h2>
+    </div>
+    <div class="feats">
+      <div class="feat fade">
+        <span class="feat-icon">🌿</span>
+        <div class="feat-title">Täglich Frisch</div>
+        <p class="feat-desc">Alle Zutaten kommen jeden Morgen frisch an. Wir öffnen lieber später, als mit alter Ware zu arbeiten.</p>
+      </div>
+      <div class="feat fade d1">
+        <span class="feat-icon">☪️</span>
+        <div class="feat-title">Halal-Zertifiziert</div>
+        <p class="feat-desc">100% zertifiziertes Halal-Fleisch. Keine Ausnahmen – das ist unser Standard, nicht die Ausnahme.</p>
+      </div>
+      <div class="feat fade d2">
+        <span class="feat-icon">⚡</span>
+        <div class="feat-title">Schnell &amp; Herzlich</div>
+        <p class="feat-desc">Ihre Bestellung in wenigen Minuten – ohne auf Qualität zu verzichten. Echter Service, echte Gastfreundschaft.</p>
+      </div>
+      <div class="feat fade d3">
+        <span class="feat-icon">🫙</span>
+        <div class="feat-title">Hausgemachte Saucen</div>
+        <p class="feat-desc">Unsere Saucen entstehen nach überlieferten Familienrezepten – unverwechselbar und einzigartig in Bad Tölz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ BEWERTUNGEN ═══════════ -->
+<section class="testis" id="bewertungen">
+  <div class="sec-header fade" style="text-align:center;max-width:1100px;margin:0 auto">
+    <div class="tag-line" style="justify-content:center;color:var(--gold)">Was Gäste sagen</div>
+    <h2 class="sec-title">Von Gästen <em>geliebt</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fade">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">„Bester Döner weit und breit! Das Fleisch ist zart, das Brot knusprig frisch – und die Sauce ist einfach unschlagbar. Komme jeden Freitag vorbei."</p>
+      <div class="testi-author">
+        <div class="avatar">MH</div>
+        <div>
+          <div class="author-name">Markus H.</div>
+          <div class="author-loc">Bad Tölz</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade d1">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">„Endlich ein Döner-Laden in Bad Tölz, der wirklich überzeugt. Der Lahmacun ist der Hammer – knusprig, würzig, einfach perfekt. Sehr zu empfehlen!"</p>
+      <div class="testi-author">
+        <div class="avatar" style="background:linear-gradient(135deg,#27ae60,#f39c12)">SK</div>
+        <div>
+          <div class="author-name">Sandra K.</div>
+          <div class="author-loc">Bad Tölz</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade d2">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">„Super freundliches Team, schneller Service und das Essen ist top! Die Döner Box mit Pommes und Salat ist mein absolutes Lieblingsgericht. Immer wieder gerne!"</p>
+      <div class="testi-author">
+        <div class="avatar" style="background:linear-gradient(135deg,#8e44ad,#c0392b)">TP</div>
+        <div>
+          <div class="author-name">Thomas P.</div>
+          <div class="author-loc">Lenggries</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ KONTAKT CTA ═══════════ -->
+<section class="cta-sec" id="kontakt">
+  <div class="cta-inner">
+    <div class="cta-kicker">Jederzeit für Sie da</div>
+    <h2 class="cta-title">Hunger<br>bekommen?</h2>
+    <p class="cta-sub">Besuchen Sie uns direkt am Isarkai Bus Bahnhof in Bad Tölz – täglich von 10 bis 21 Uhr. Oder rufen Sie einfach an.</p>
+    <a href="tel:+4980417999255" class="cta-phone">08041 7999255</a>
+    <div class="cta-btns">
+      <a href="tel:+4980417999255" class="btn btn-white">Jetzt Anrufen</a>
+      <a href="#speisekarte" class="btn btn-wghost">Zur Speisekarte</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="logo footer-logo">
+        By Onkel <span>Döner</span>
+        <small>Türkischer Imbiss · Bad Tölz</small>
+      </a>
+      <p class="footer-about">Täglich frisch, handgemacht und mit Herzblut – Ihr türkischer Imbiss am Isarkai Bus Bahnhof in Bad Tölz.</p>
+      <div class="socials">
+        <a class="soc" href="#">f</a>
+        <a class="soc" href="#">ig</a>
+        <a class="soc" href="#">g</a>
+      </div>
+    </div>
+    <div>
+      <div class="fc-title">Navigation</div>
+      <ul class="fc-links">
+        <li><a href="#about">Über Uns</a></li>
+        <li><a href="#speisekarte">Speisekarte</a></li>
+        <li><a href="#why">Warum Wir</a></li>
+        <li><a href="#bewertungen">Bewertungen</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-title">Öffnungszeiten</div>
+      <ul class="hours-list">
+        <li><span class="h-day">Montag</span>    <span class="h-time">10:00 – 21:00</span></li>
+        <li><span class="h-day">Dienstag</span>  <span class="h-time">10:00 – 21:00</span></li>
+        <li><span class="h-day">Mittwoch</span>  <span class="h-time">10:00 – 21:00</span></li>
+        <li><span class="h-day">Donnerstag</span><span class="h-time">10:00 – 21:00</span></li>
+        <li><span class="h-day">Freitag</span>   <span class="h-time">10:00 – 21:00</span></li>
+        <li><span class="h-day">Samstag</span>   <span class="h-time">10:00 – 21:00</span></li>
+        <li><span class="h-day">Sonntag</span>   <span class="h-time">10:00 – 21:00</span></li>
+      </ul>
+    </div>
+    <div class="contact-info">
+      <div class="fc-title">Besuchen Sie Uns</div>
+      <p>Isarkai Bus Bahnhof<br>Lenggrieser Str. 10<br>83646 Bad Tölz</p>
+      <p><a href="tel:+4980417999255">08041 7999255</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 By Onkel Döner. Alle Rechte vorbehalten.</span>
+    <div>
+      <a href="#">Datenschutz</a>
+      <a href="#">Impressum</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── PARALLAX ──────────────────────── */
+  const hBg  = document.getElementById('hBg');
+  const hPat = document.getElementById('hPat');
+  window.addEventListener('scroll', () => {
+    const y = window.pageYOffset;
+    hBg.style.transform  = `translateY(${y * 0.45}px)`;
+    hPat.style.transform = `translateY(${y * 0.22}px)`;
+  }, { passive: true });
+
+  /* ── STICKY NAV ────────────────────── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.pageYOffset > 70);
+  }, { passive: true });
+
+  /* ── SCROLL FADE IN ────────────────── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  /* ── SPEISEKARTE TABS ──────────────── */
+  const tabs = document.querySelectorAll('.spk-tab');
+  const cats = document.querySelectorAll('.spk-cat');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const cat = tab.dataset.cat;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      cats.forEach(c => {
+        if (cat === 'all' || c.dataset.cat === cat) {
+          c.style.display = 'block';
+          requestAnimationFrame(() => c.classList.add('in'));
+        } else {
+          c.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  /* ── SMOOTH SCROLL ─────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
