@@ -53,16 +53,58 @@
     .hero-bg {
       position: absolute; inset: -25% 0;
       background:
-        radial-gradient(ellipse 65% 55% at 75% 50%, rgba(192,57,43,.17) 0%, transparent 65%),
-        radial-gradient(ellipse 45% 40% at 82% 48%, rgba(243,156,18,.1) 0%, transparent 60%),
-        var(--charcoal);
+        linear-gradient(110deg,
+          rgba(10,5,3,.96) 0%,
+          rgba(10,5,3,.88) 22%,
+          rgba(10,5,3,.60) 48%,
+          rgba(10,5,3,.22) 72%,
+          rgba(10,5,3,.10) 100%
+        ),
+        url('hero.jpg') center 42% / cover no-repeat;
       will-change: transform;
     }
     .hero-pattern {
-      position: absolute; inset: 0; opacity: .055;
+      position: absolute; inset: 0; opacity: .022;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23f39c12' stroke-width='.9'%3E%3Cpolygon points='44,6 82,28 82,60 44,82 6,60 6,28'/%3E%3Cpolygon points='44,18 70,33 70,55 44,70 18,55 18,33'/%3E%3Cline x1='44' y1='6' x2='44' y2='18'/%3E%3Cline x1='82' y1='28' x2='70' y2='33'/%3E%3Cline x1='82' y1='60' x2='70' y2='55'/%3E%3Cline x1='44' y1='82' x2='44' y2='70'/%3E%3Cline x1='6' y1='60' x2='18' y2='55'/%3E%3Cline x1='6' y1='28' x2='18' y2='33'/%3E%3C/g%3E%3C/svg%3E");
       will-change: transform;
     }
+
+    /* ── HERO GLASS CARD ─────────────────────── */
+    .hero-card {
+      background: rgba(255,255,255,.065);
+      backdrop-filter: blur(28px) saturate(1.5);
+      -webkit-backdrop-filter: blur(28px) saturate(1.5);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 16px;
+      padding: 2rem 2.2rem;
+      color: var(--cream);
+      min-width: 270px;
+      max-width: 320px;
+      box-shadow: 0 28px 64px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+      animation: float 7s ease-in-out infinite;
+      position: relative; z-index: 1;
+    }
+    .hc-eyebrow {
+      font-size: .67rem; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(253,246,236,.45); margin-bottom: 1.3rem;
+      display: flex; align-items: center; gap: .45rem;
+    }
+    .hc-label { font-size: .65rem; text-transform: uppercase; letter-spacing: .13em; color: var(--gold); margin-bottom: .25rem; font-weight: 600; }
+    .hc-time { font-family: 'Playfair Display', serif; font-size: 2.1rem; font-weight: 900; color: var(--cream); line-height: 1; letter-spacing: -.02em; }
+    .hc-divider { height: 1px; background: rgba(255,255,255,.09); margin: 1.3rem 0; }
+    .hc-checks { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.5rem; }
+    .hc-check-item { font-size: .83rem; color: rgba(253,246,236,.7); display: flex; align-items: center; gap: .55rem; line-height: 1.3; }
+    .hc-tick { color: var(--gold); font-size: .78rem; font-weight: 700; background: rgba(243,156,18,.12); border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hc-phone {
+      display: block; text-align: center;
+      background: var(--red); color: #fff;
+      font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700;
+      padding: .85rem 1.2rem; border-radius: 8px;
+      text-decoration: none; letter-spacing: .05em;
+      transition: background .3s, transform .2s, box-shadow .3s;
+      box-shadow: 0 6px 20px rgba(192,57,43,.4);
+    }
+    .hc-phone:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(192,57,43,.55); }
 
     .hero-inner {
       position: relative; z-index: 2;
@@ -105,18 +147,6 @@
     .stat-l { font-size: .7rem; color: rgba(253,246,236,.38); letter-spacing: .09em; text-transform: uppercase; margin-top: .25rem; }
 
     .hero-visual { display: flex; justify-content: center; align-items: center; position: relative; }
-    .ring-deco {
-      position: absolute; width: 500px; height: 500px;
-      border: 1px solid rgba(243,156,18,.13); border-radius: 50%;
-      animation: spin-slow 35s linear infinite;
-    }
-    .ring-deco::after { content: ''; position: absolute; inset: 28px; border: 1px solid rgba(243,156,18,.07); border-radius: 50%; }
-    @keyframes spin-slow { to { transform: rotate(360deg); } }
-    .doner-svg {
-      width: 100%; max-width: 390px; position: relative; z-index: 1;
-      filter: drop-shadow(0 28px 52px rgba(192,57,43,.28)) drop-shadow(0 8px 18px rgba(0,0,0,.5));
-      animation: float 7s ease-in-out infinite;
-    }
     @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
     .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .45rem; z-index: 2; }
@@ -371,6 +401,15 @@
       .hamburger { display: flex; }
 
       .hero { min-height: 100svh; }
+      .hero-bg {
+        background:
+          linear-gradient(180deg,
+            rgba(10,5,3,.82) 0%,
+            rgba(10,5,3,.70) 50%,
+            rgba(10,5,3,.85) 100%
+          ),
+          url('hero.jpg') center 42% / cover no-repeat;
+      }
       .hero-inner { grid-template-columns: 1fr; padding: 0 1.25rem; text-align: center; padding-top: 5rem; }
       .hero-sub { max-width: 100%; }
       .ctas { justify-content: center; }
@@ -492,61 +531,19 @@
     </div>
 
     <div class="hero-visual">
-      <div class="ring-deco"></div>
-      <svg class="doner-svg" viewBox="0 0 380 500" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="190" cy="468" rx="105" ry="16" fill="#000" opacity=".35"/>
-        <path d="M105 385 Q120 468 190 472 Q260 468 275 385Z" fill="#f5e4b8"/>
-        <path d="M109 390 Q124 462 190 466 Q256 462 271 390Z" fill="#e8cc8c" opacity=".6"/>
-        <line x1="140" y1="395" x2="148" y2="462" stroke="#c9a84c" stroke-width=".8" opacity=".45"/>
-        <line x1="190" y1="392" x2="190" y2="465" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
-        <line x1="240" y1="395" x2="232" y2="462" stroke="#c9a84c" stroke-width=".8" opacity=".45"/>
-        <path d="M78 188 Q62 232 66 308 Q70 368 108 388 Q127 346 122 282 Q117 206 128 175Z" fill="#d4a043"/>
-        <path d="M80 192 Q65 235 69 310 Q73 366 110 385 Q126 344 121 284 Q116 208 126 178Z" fill="#b8852e" opacity=".45"/>
-        <path d="M302 188 Q318 232 314 308 Q310 368 272 388 Q253 346 258 282 Q263 206 252 175Z" fill="#d4a043"/>
-        <path d="M300 192 Q315 235 311 310 Q307 366 270 385 Q254 344 259 284 Q264 208 250 178Z" fill="#b8852e" opacity=".45"/>
-        <ellipse cx="190" cy="182" rx="124" ry="34" fill="#c8962a"/>
-        <ellipse cx="190" cy="178" rx="119" ry="28" fill="#dea83c"/>
-        <ellipse cx="190" cy="174" rx="112" ry="22" fill="#f0bc50"/>
-        <ellipse cx="190" cy="171" rx="104" ry="15" fill="#f8cc64"/>
-        <ellipse cx="175" cy="168" rx="62" ry="7" fill="#fff" opacity=".07"/>
-        <ellipse cx="158" cy="170" rx="3.5" ry="2" fill="#9a6b1a" opacity=".75" transform="rotate(-15,158,170)"/>
-        <ellipse cx="175" cy="164" rx="3" ry="1.8" fill="#9a6b1a" opacity=".7" transform="rotate(10,175,164)"/>
-        <ellipse cx="196" cy="167" rx="3.5" ry="2" fill="#9a6b1a" opacity=".75"/>
-        <ellipse cx="214" cy="163" rx="3" ry="1.8" fill="#9a6b1a" opacity=".7" transform="rotate(-8,214,163)"/>
-        <ellipse cx="230" cy="170" rx="3" ry="1.8" fill="#9a6b1a" opacity=".65" transform="rotate(12,230,170)"/>
-        <path d="M96 200 Q190 184 284 200 Q279 224 268 232 Q190 216 112 232 Q101 224 96 200Z" fill="#5a1f08"/>
-        <path d="M96 200 Q118 196 145 201 Q136 212 116 213 Q102 210 96 200Z" fill="#2a0a02" opacity=".6"/>
-        <path d="M100 226 Q190 210 280 226 Q275 250 264 258 Q190 242 116 258 Q105 250 100 226Z" fill="#842208"/>
-        <path d="M128 238 Q145 235 162 238" stroke="#e8a060" stroke-width="2" fill="none" opacity=".5"/>
-        <path d="M103 253 Q190 236 277 253 Q272 277 261 285 Q190 268 119 285 Q108 277 103 253Z" fill="#6e2a12"/>
-        <ellipse cx="148" cy="265" rx="9" ry="3.5" fill="#d4580c" opacity=".65"/>
-        <ellipse cx="235" cy="270" rx="7" ry="3" fill="#d4580c" opacity=".6"/>
-        <path d="M106 280 Q190 262 274 280 Q269 302 258 310 Q190 292 122 310 Q111 302 106 280Z" fill="#7d3015"/>
-        <ellipse cx="144" cy="316" rx="23" ry="8.5" fill="#a72020"/>
-        <ellipse cx="144" cy="313" rx="21" ry="6.5" fill="#e53d2a"/>
-        <ellipse cx="144" cy="311" rx="16" ry="4.5" fill="#f05040" opacity=".6"/>
-        <line x1="144" y1="307" x2="144" y2="319" stroke="#b82020" stroke-width="1" opacity=".55"/>
-        <ellipse cx="238" cy="320" rx="21" ry="8" fill="#a72020"/>
-        <ellipse cx="238" cy="317" rx="19" ry="6" fill="#e53d2a"/>
-        <path d="M107 326 Q132 312 166 319 Q180 325 164 336 Q138 345 107 336Z" fill="#229950" opacity=".92"/>
-        <path d="M213 322 Q246 308 275 320 Q283 330 270 338 Q244 348 213 336Z" fill="#27b05a" opacity=".88"/>
-        <ellipse cx="190" cy="330" rx="16" ry="5.5" fill="none" stroke="#f0ccaa" stroke-width="2.8" opacity=".88"/>
-        <ellipse cx="164" cy="342" rx="11" ry="3.8" fill="none" stroke="#f0ccaa" stroke-width="2.2" opacity=".65"/>
-        <ellipse cx="192" cy="352" rx="15" ry="5.5" fill="#88d09a"/>
-        <ellipse cx="192" cy="349" rx="13" ry="3.8" fill="#a8e0b4"/>
-        <path d="M152 296 Q148 316 153 334 Q154 346 150 358" stroke="#fcfcfc" stroke-width="3.2" fill="none" opacity=".88" stroke-linecap="round"/>
-        <path d="M213 294 Q218 312 213 330 Q211 344 216 356" stroke="#fcfcfc" stroke-width="2.8" fill="none" opacity=".82" stroke-linecap="round"/>
-        <path d="M168 293 Q165 310 169 328" stroke="#d42020" stroke-width="2.2" fill="none" opacity=".65" stroke-linecap="round"/>
-        <path d="M158 155 Q152 136 158 118 Q163 100 157 84" stroke="rgba(255,255,255,.18)" stroke-width="2.2" fill="none" stroke-linecap="round">
-          <animate attributeName="opacity" values="0;.35;0" dur="3s" repeatCount="indefinite"/>
-        </path>
-        <path d="M190 150 Q184 129 190 110 Q196 92 190 76" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none" stroke-linecap="round">
-          <animate attributeName="opacity" values="0;.28;0" dur="3.8s" repeatCount="indefinite" begin=".6s"/>
-        </path>
-        <path d="M222 152 Q228 132 222 114 Q216 97 222 82" stroke="rgba(255,255,255,.12)" stroke-width="1.8" fill="none" stroke-linecap="round">
-          <animate attributeName="opacity" values="0;.22;0" dur="4.4s" repeatCount="indefinite" begin="1.2s"/>
-        </path>
-      </svg>
+      <div class="hero-card">
+        <div class="hc-eyebrow">📍 Isarkai Bus Bahnhof · Bad Tölz</div>
+        <div class="hc-label">Heute geöffnet</div>
+        <div class="hc-time">10 – 21 Uhr</div>
+        <div class="hc-divider"></div>
+        <div class="hc-checks">
+          <div class="hc-check-item"><span class="hc-tick">✓</span> 100% Halal-Fleisch</div>
+          <div class="hc-check-item"><span class="hc-tick">✓</span> Täglich frisch zubereitet</div>
+          <div class="hc-check-item"><span class="hc-tick">✓</span> Hausgemachte Saucen</div>
+          <div class="hc-check-item"><span class="hc-tick">✓</span> 7 Tage die Woche</div>
+        </div>
+        <a href="tel:+4980417999255" class="hc-phone">☎ 08041 7999255</a>
+      </div>
     </div>
   </div>
 
