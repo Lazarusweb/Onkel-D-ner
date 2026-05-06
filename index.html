@@ -402,13 +402,15 @@
 
       .hero { min-height: 100svh; }
       .hero-bg {
+        inset: 0;
+        transform: none !important;
         background:
           linear-gradient(180deg,
             rgba(10,5,3,.82) 0%,
-            rgba(10,5,3,.70) 50%,
+            rgba(10,5,3,.68) 50%,
             rgba(10,5,3,.85) 100%
           ),
-          url('hero.jpg') center 42% / cover no-repeat;
+          url('hero-mobile.jpg') center 42% / cover no-repeat;
       }
       .hero-inner { grid-template-columns: 1fr; padding: 0 1.25rem; text-align: center; padding-top: 5rem; }
       .hero-sub { max-width: 100%; }
@@ -938,6 +940,7 @@
   const hBg  = document.getElementById('hBg');
   const hPat = document.getElementById('hPat');
   window.addEventListener('scroll', () => {
+    if (window.innerWidth <= 768) return;
     const y = window.pageYOffset;
     hBg.style.transform  = `translateY(${y * 0.45}px)`;
     hPat.style.transform = `translateY(${y * 0.22}px)`;
